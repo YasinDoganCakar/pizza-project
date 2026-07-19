@@ -1,0 +1,24 @@
+.successPage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* Yatayda ortalar */
+    justify-content: flex-start; /* Yukarıdan başlatır */
+    padding-top: 3rem;        /* Üstten boşluk */
+    background-color: #CE2829;
+}
+
+.successName {
+    font-family: "Quattrocento", serif;
+    font-size: 2rem;
+    margin-top: 2rem;
+    color: #FAF7F2;
+}
+
+.successText {
+    font-family: "Barlow", sans-serif;
+    font-size: 3rem;
+    margin-top: 2rem;
+    text-align: center;
+    color: #FAF7F2;
+}
