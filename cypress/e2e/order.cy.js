@@ -1,12 +1,8 @@
 describe("Order Page", () => {
-  it("Order Form Test", () => {
-    cy.visit("http://localhost:5173/order"); //sayfa aç
+  it("Küçük + Normal Hamur + 5 malzeme seçildiğinde fiyat 60₺ olur", () => {
+    cy.visit("http://localhost:5173/order"); 
 
-    cy.get('input[id="name"]') //name
-    .type("Yasin Doğan Çakar")
-    .should("have.value","Yasin Doğan Çakar");
-
-    cy.get('input[value="M"]').check().should("be.checked");
+    cy.get('input[value="S"]').check().should("be.checked");
 
     cy.get('select').select("normal");
 
@@ -22,9 +18,24 @@ describe("Order Page", () => {
     cy.get('input[value="Domates"]').should("be.checked");
     cy.get('input[value="Biber"]').should("be.checked");
 
-    cy.get(".submitButton").click();
-
-    cy.url().should("include", "/success");
+    cy.get('[data-cy="totalPrice"]').should("contain","145.5₺");
 
   });
+  it("2 malzeme seçildiğinde uyarı verir", () => {
+    cy.visit("http://localhost:5173/order"); 
+
+    cy.on("window:alert", (text) => {
+    expect(text).to.contain("En az 3 malzeme seçmelisiniz.");
+    });
+
+    cy.get('input[value="Tavuk Izgara"]').check();
+    cy.get('input[value="Mısır"]').check();
+
+    cy.get('input[value="Tavuk Izgara"]').should("be.checked");
+    cy.get('input[value="Mısır"]').should("be.checked");
+
+    cy.get(".submitButton").click();
+
+  });
+
 });

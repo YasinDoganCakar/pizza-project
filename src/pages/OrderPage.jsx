@@ -55,7 +55,7 @@ const OrderPage = ( {setOrderData} ) => {
       alert(messages);
   };
 
-const submitForm = (data,onError) => {
+const submitForm = (data) => {
   setOrderData({
       ...data,
       count,            
@@ -127,7 +127,7 @@ const submitForm = (data,onError) => {
                       id="name"
                       placeholder="İsminizi girin"
                           {...register("name", {
-                          required: "Bu alan zorunludur.",
+                          required: "İsim alanı zorunludur.",
                           minLength: {
                           value: 3,
                           message: "En az 3 karakter giriniz.",
@@ -143,7 +143,7 @@ const submitForm = (data,onError) => {
                               type="radio"
                               value="S"
                               {...register("size", {
-                                  required: "Lütfen bir boyut seçin.",
+                                  required: "Lütfen bir pizza boyutu seçin.",
                               })}
                               />
                               Küçük
@@ -154,7 +154,7 @@ const submitForm = (data,onError) => {
                               type="radio"
                               value="M"
                               {...register("size", {
-                                  required: "Lütfen bir boyut seçin."
+                                  required: "Lütfen bir pizza boyutu seçin."
                               })}
                               />
                               Orta
@@ -165,7 +165,7 @@ const submitForm = (data,onError) => {
                               type="radio"
                               value="L"
                               {...register("size", {
-                                  required: "Lütfen bir boyut seçin."
+                                  required: "Lütfen bir pizza boyutu seçin."
                               })}
                               />
                               Büyük
@@ -175,7 +175,7 @@ const submitForm = (data,onError) => {
                           <h4>Hamur Seç<span style={{ color: "red" }}> * </span></h4>
                           <select
                               {...register("dough", {
-                                  required: "Lütfen hamur seçiniz."
+                                  required: "Lütfen pizza hamuru seçiniz."
                               })}
                           >
                           <option value="">Hamur Kalınlığı Seç</option>
@@ -248,15 +248,15 @@ const submitForm = (data,onError) => {
                           <h4 className='orderSummaryTitle'>Sipariş Toplamı</h4>
 
                           <div className="summaryRow">
-                              <span>Seçimler</span>
-                              <span>{selectedIngredients.length * 5}₺</span>
+                            <span>Seçimler</span>
+                            <span>{selectedIngredients.length * 5}₺</span>
                           </div>
 
                           <div className="summaryRow total">
-                              <span>Toplam</span>
-                              <span>
-                                  {(85.50+(selectedIngredients.length * 5)+sizePrice+doughPrice)*count}₺
-                                  </span>
+                            <span>Toplam</span>
+                            <span data-cy="totalPrice" >
+                                {(85.50+(selectedIngredients.length * 5)+sizePrice+doughPrice)*count}₺
+                            </span>
                           </div>
 
                           <button className="submitButton" type="submit" >
